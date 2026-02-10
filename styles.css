@@ -1,0 +1,1103 @@
+/* ============================================
+   LUNAR FORGE — 1:1 Figma Rebuild
+   Page: 1440px
+   Colors: #000, #fff, #1400ff, #7bff12, #eb2fff
+   Geometric shape: cut top-left + bottom-right corners
+   Font: Toroka
+   ============================================ */
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --blue: #1400ff;
+  --green: #7bff12;
+  --pink: #eb2fff;
+  --page: 1440px;
+  --content: 1180px;
+  --gray-field: #e8e8e8;
+}
+
+/* ---- Geometric cut-corner shape as clip-path (reusable) ----
+   Cut top-left and bottom-right at ~5.8% diagonal
+   Used on: buttons, image panel, about panel, role rows
+*/
+
+/* Button geometric shape: small cut corners */
+.geo-btn {
+  clip-path: polygon(
+    12px 0%, 100% 0%, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 0% 100%, 0% 12px
+  );
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Toroka, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+address { font-style: normal; }
+
+.page {
+  width: var(--page);
+  margin: 0 auto;
+}
+
+/* ---- Decorative marks (pink + green bars) ---- */
+.mark {
+  display: block;
+  height: 4px;
+}
+.mark--pink { background: var(--pink); }
+.mark--green { background: var(--green); }
+.mark--w64 { width: 64px; }
+.mark--w22 { width: 22px; }
+.mark--w26 { width: 26px; }
+.mark--w45 { width: 45px; }
+.mark--w15 { width: 15px; }
+.mark--w24 { width: 24px; }
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+.nav {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  background: var(--black);
+}
+
+.nav__inner {
+  width: var(--content);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+}
+
+.nav__link {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nav__divider {
+  width: 154px;
+  height: 31px;
+  background: url("./assets/nav-divider.svg") center/contain no-repeat;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   HERO
+   1440 x 1087 | bg: #000 | VERTICAL centered
+   padding: 96px 130px | gap: 96
+   ============================================= */
+.hero {
+  position: relative;
+  width: 100%;
+  padding: 96px 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 96px;
+  background: var(--black);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero__decor { position: absolute; }
+.hero__decor--left {
+  left: 16px; top: 54px;
+  width: 325px; height: 492px;
+  background: url("./assets/hero-decor-left.svg") center/contain no-repeat;
+}
+.hero__decor--mid {
+  left: 10px; top: 168px;
+  width: 436px; height: 136px;
+  background: url("./assets/hero-decor-mid.svg") center/contain no-repeat;
+}
+.hero__decor--right {
+  right: -160px; top: -17px;
+  width: 537px; height: 336px;
+  background: url("./assets/hero-decor-right.svg") center/contain no-repeat;
+}
+.hero__decor--small {
+  right: -42px; top: 265px;
+  width: 216px; height: 256px;
+  background: url("./assets/hero-decor-small.svg") center/contain no-repeat;
+}
+
+/* Centered content */
+.hero__center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 45px;
+  max-width: 769px;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: 90px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hero__subtitle {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.hero__cta {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  justify-content: center;
+}
+
+.hero__ctaText {
+  max-width: 486px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Geometric button (cut top-left, cut bottom-right) */
+.hero__ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 30px;
+  background: var(--white);
+  color: var(--black);
+  clip-path: polygon(
+    14px 0%, 100% 0%, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0% 100%, 0% 14px
+  );
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+.hero__ctaBtn:hover { opacity: 0.85; }
+.hero__ctaBtnLabel { font-size: 12px; font-weight: 500; }
+.hero__ctaBtnArrow { width: 17px; height: 14px; flex-shrink: 0; }
+
+/* Large geometric image panel */
+.hero__panel {
+  position: relative;
+  z-index: 1;
+  width: var(--content);
+  height: 468px;
+}
+
+.hero__panelShape {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.hero__panelImg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: transparent;
+  /* Geometric clip: cut top-left and bottom-right */
+  clip-path: polygon(
+    68px 0%, 100% 0%, 100% calc(100% - 68px),
+    calc(100% - 68px) 100%, 0% 100%, 0% 68px
+  );
+  overflow: hidden;
+}
+
+/* Cover image — fills entire panel, not clipped */
+.hero__panelCover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Corner labels — positioned in 4 corners */
+.hero__panelGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__panelLabel {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--white);
+}
+/* Labels pushed inward to avoid clip-path cut corners */
+.hero__panelLabel--tl { top: 20px; left: 80px; }
+.hero__panelLabel--tr { top: 20px; right: 20px; }
+.hero__panelLabel--bl { bottom: 20px; left: 20px; }
+.hero__panelLabel--br { bottom: 20px; right: 80px; }
+
+/* Ornament in panel */
+.hero__panelOrnament {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 884px;
+  height: 293px;
+  background: url("./assets/hero-footer-ornament.svg") center/contain no-repeat;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* Play button — centered */
+.hero__panelPlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 105px;
+  height: 95px;
+  z-index: 3;
+}
+.hero__panelPlay img { width: 100%; height: 100%; }
+
+/* Bottom deco lines */
+.hero__bottomLines {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.hero__bottomLine {
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,0.15);
+}
+.hero__bottomDots { display: flex; gap: 1px; }
+.hero__bottomDot { display: block; height: 3px; }
+.hero__bottomDot--pink { width: 19px; background: var(--pink); }
+.hero__bottomDot--green { width: 22px; background: var(--green); }
+
+/* =============================================
+   ABOUT
+   1440 x 991 | bg: #000 | padding: 96 130
+   Panel: 1180 x 799, blue geometric shape
+   HORIZONTAL layout inside: left text + right images
+   ============================================= */
+.about {
+  position: relative;
+  width: 100%;
+  padding: 96px 130px;
+  background: var(--black);
+  overflow: visible;
+}
+
+.about__panel {
+  position: relative;
+  width: var(--content);
+  height: 799px;
+  margin: 0 auto;
+}
+
+/* Blue geometric background using the SVG shape */
+.about__panelBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.about__panelSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.about__panelContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 96px;
+  padding: 96px 120px;
+  height: 100%;
+}
+
+.about__left {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex: 0 0 430px;
+}
+
+.about__markRow {
+  display: flex;
+  gap: 1px;
+}
+
+.about__title {
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.about__block {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.about__heading {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.about__text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* Right column — images inside panel */
+.about__right {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: visible;
+}
+
+.about__img {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.about__img--1 {
+  width: 100%;
+  height: 200px;
+  background: url("./assets/hero-decor-left.svg") center/cover no-repeat;
+  opacity: 0.7;
+  clip-path: polygon(
+    20px 0%, 100% 0%, 100% calc(100% - 20px),
+    calc(100% - 20px) 100%, 0% 100%, 0% 20px
+  );
+}
+.about__img--2 {
+  width: 100%;
+  height: 200px;
+  background: url("./assets/hero-decor-right.svg") center/cover no-repeat;
+  opacity: 0.7;
+  clip-path: polygon(
+    20px 0%, 100% 0%, 100% calc(100% - 20px),
+    calc(100% - 20px) 100%, 0% 100%, 0% 20px
+  );
+}
+.about__img--3 {
+  width: 100%;
+  height: 160px;
+  background: url("./assets/hero-decor-small.svg") center/cover no-repeat;
+  opacity: 0.7;
+  clip-path: polygon(
+    20px 0%, 100% 0%, 100% calc(100% - 20px),
+    calc(100% - 20px) 100%, 0% 100%, 0% 20px
+  );
+}
+
+/* =============================================
+   TEAM
+   1440 x 1165 | bg: #000
+   padding: 96 130 192 130 | gap: 96
+   4 columns | gap: 14 | each 283w
+   Cards 2 & 4 offset upward
+   ============================================= */
+.team {
+  width: 100%;
+  padding: 96px 130px 192px;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+.team__header {
+  max-width: 819px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.team__markRow { display: flex; gap: 1px; }
+
+.team__title {
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.team__lead {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0.72;
+  max-width: 719px;
+}
+
+.team__cards {
+  margin-top: 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.team__card {
+  flex: 1;
+  width: 283px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Cards 1 & 3 shifted down */
+.team__card--down {
+  margin-top: 4rem;
+}
+
+/* Photo — geometric shape, NO blue background */
+.team__cardPhoto {
+  width: 283px;
+  height: 368px;
+  overflow: hidden;
+  clip-path: polygon(
+    40px 0%, 100% 0%, 100% calc(100% - 40px),
+    calc(100% - 40px) 100%, 0% 100%, 0% 40px
+  );
+}
+
+.team__cardPhotoInner {
+  width: 100%;
+  height: 100%;
+  background: #1a1a1a center/cover no-repeat;
+}
+.team__cardPhotoInner--emrah { background-image: url("./assets/team-card-frame-1.svg"); }
+.team__cardPhotoInner--daniele { background-image: url("./assets/team-card-frame-2.svg"); }
+.team__cardPhotoInner--david { background-image: url("./assets/team-card-frame-1.svg"); }
+.team__cardPhotoInner--katie { background-image: url("./assets/team-card-frame-2.svg"); }
+
+.team__cardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.team__cardName {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.team__cardRole {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--green);
+  line-height: 1.25;
+}
+
+.team__cardDecor {
+  display: flex;
+  gap: 1px;
+  margin-top: 4px;
+}
+
+/* =============================================
+   CAREERS
+   100vw | bg: #fff | color: #000
+   Geometric black shapes on top and bottom
+   Inner: padding 192 130 | gap: 96
+   ============================================= */
+.careers {
+  width: 100vw;
+  margin-left: calc(-1 * (100vw - var(--page)) / 2);
+  position: relative;
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Geometric shape top — black rectangle with cut bottom corners */
+.careers__shapeTop {
+  width: 100%;
+  height: 100px;
+  background: var(--black);
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 100%,
+    calc(100% - 50px) calc(100% - 50px),
+    50px calc(100% - 50px),
+    0% 100%
+  );
+}
+
+/* Geometric shape bottom — black rectangle with cut top corners */
+.careers__shapeBot {
+  width: 100%;
+  height: 100px;
+  background: var(--black);
+  clip-path: polygon(
+    0% 0%,
+    50px 50px,
+    calc(100% - 50px) 50px,
+    100% 0%, 100% 100%, 0% 100%
+  );
+}
+
+.careers__inner {
+  padding: 96px 130px;
+  max-width: var(--page);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+.careers__top {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.careers__markRow { display: flex; gap: 1px; }
+
+.careers__headerRow {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.careers__title {
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  flex-shrink: 0;
+  max-width: 671px;
+}
+
+.careers__lead {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 459px;
+}
+
+/* Role rows — gray geometric buttons, full width */
+.careers__roles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.careers__roleRow {
+  width: 100%;
+}
+
+.careers__roleBtn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: #e8e8e8;
+  cursor: pointer;
+  transition: background 0.2s;
+  /* Geometric clip */
+  clip-path: polygon(
+    14px 0%, 100% 0%, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0% 100%, 0% 14px
+  );
+}
+.careers__roleBtn:hover { background: #d5d5d5; }
+
+.careers__roleName {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.careers__roleArrow {
+  width: 17px;
+  height: 14px;
+  color: var(--black);
+}
+
+.careers__note {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* =============================================
+   CONTACT
+   1440 x 896 | bg: #000
+   HORIZONTAL | padding: 192 130 | gap: 140
+   Left: 460 | Right: 580
+   ============================================= */
+.contact {
+  width: 100%;
+  padding: 192px 130px;
+  background: var(--black);
+}
+
+.contact__inner {
+  display: flex;
+  gap: 140px;
+  align-items: flex-start;
+}
+
+.contact__left {
+  width: 460px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+}
+
+.contact__markRow { display: flex; gap: 1px; }
+
+.contact__title {
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact__subtitle {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.contact__text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.contact__right { flex: 1; }
+
+/* Contact form */
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.contactForm__group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactForm__label {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.contactForm__row {
+  display: flex;
+  gap: 16px;
+}
+
+/* Geometric white inputs with blue text */
+.contactForm__input {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  background: var(--white);
+  color: var(--blue);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: background 0.2s;
+  /* Geometric clip */
+  clip-path: polygon(
+    10px 0%, 100% 0%, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 0% 100%, 0% 10px
+  );
+}
+.contactForm__input::placeholder { color: rgba(20,0,255,0.4); }
+.contactForm__input:focus { background: #f0f0ff; }
+
+.contactForm__textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 14px 16px;
+  border: none;
+  background: var(--white);
+  color: var(--blue);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  transition: background 0.2s;
+  /* Geometric clip */
+  clip-path: polygon(
+    10px 0%, 100% 0%, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 0% 100%, 0% 10px
+  );
+}
+.contactForm__textarea::placeholder { color: rgba(20,0,255,0.4); }
+.contactForm__textarea:focus { background: #f0f0ff; }
+
+/* Geometric submit button — blue */
+.contactForm__submit {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  padding: 18px 30px;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  /* Geometric clip */
+  clip-path: polygon(
+    14px 0%, 100% 0%, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0% 100%, 0% 14px
+  );
+}
+.contactForm__submit:hover { opacity: 0.85; }
+.contactForm__submit svg { width: 17px; height: 14px; flex-shrink: 0; }
+
+/* =============================================
+   FOOTER
+   100vw | bg: #1400ff (blue)
+   min-height: 828 | Big white wordmark at bottom
+   Layout: 2 rows inside container, wordmark below
+   Row 1: info (left) + legal links (right)
+   Row 2: social icons (left) + mailing button (right)
+   ============================================= */
+.footer {
+  width: 100vw;
+  margin-left: calc(-1 * (100vw - var(--page)) / 2);
+  min-height: 828px;
+  background: var(--blue);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.footer__container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--content);
+  width: 100%;
+  margin: 0 auto;
+  padding: 80px 0 60px;
+}
+
+/* 3 columns layout */
+.footer__cols {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* Col 1: info text */
+.footer__col1 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 340px;
+}
+
+.footer__logo {
+  display: flex;
+  gap: 8px;
+}
+.footer__logo svg { width: 25px; height: 50px; }
+
+.footer__copyright {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.footer__markRow { display: flex; gap: 1px; }
+
+.footer__address {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* Col 2: legal links */
+.footer__col2 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__legalLink {
+  font-size: 14px;
+  font-weight: 400;
+  transition: opacity 0.2s;
+}
+.footer__legalLink:hover { opacity: 0.7; }
+
+/* Col 3: social icons (top) + mailing button (bottom) */
+.footer__col3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  align-self: stretch;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 10px;
+}
+
+.footer__socialIcon {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  transition: opacity 0.2s;
+}
+.footer__socialIcon:hover { opacity: 0.8; }
+.footer__socialIcon svg { width: 30px; height: 30px; }
+
+/* Mailing button — geometric, white bg, blue text */
+.footer__mailingBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 30px;
+  background: var(--white);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  clip-path: polygon(
+    14px 0%, 100% 0%, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0% 100%, 0% 14px
+  );
+  margin-top: auto;
+}
+.footer__mailingBtn:hover { opacity: 0.85; }
+.footer__mailingBtn svg { width: 17px; height: 14px; flex-shrink: 0; }
+
+/* Big white wordmark at bottom — max-width of content container */
+.footer__wordmark {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0;
+}
+
+.footer__wordmarkSvg {
+  width: 100%;
+  max-width: var(--content);
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: 1;
+  display: block;
+  margin: 0 auto;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+/* ---------- Tablet (max 1440px) ---------- */
+@media (max-width: 1440px) {
+  .page { width: 100%; }
+  .hero { padding: 80px 60px; }
+  .hero__panel { width: 100%; }
+  .about { padding: 80px 60px; }
+  .about__panel { width: 100%; }
+  .team { padding: 80px 60px 160px; }
+  .careers__inner { padding: 80px 60px; }
+  .contact { padding: 160px 60px; }
+  .footer { margin-left: 0; width: 100%; }
+  .careers { margin-left: 0; width: 100%; }
+}
+
+/* ---------- Small tablet (max 1024px) ---------- */
+@media (max-width: 1024px) {
+  .hero { padding: 60px 40px; gap: 60px; }
+  .hero__title { font-size: 64px; }
+  .hero__subtitle { font-size: 24px; }
+  .hero__center { max-width: 600px; gap: 30px; }
+  .hero__cta { flex-direction: column; gap: 20px; }
+  .hero__ctaText { text-align: center; }
+  .hero__panel { height: 360px; }
+  .hero__panelImg {
+    clip-path: polygon(
+      48px 0%, 100% 0%, 100% calc(100% - 48px),
+      calc(100% - 48px) 100%, 0% 100%, 0% 48px
+    );
+  }
+  .hero__panelLabel--tl { left: 56px; }
+  .hero__panelLabel--br { right: 56px; }
+
+  .about { padding: 60px 40px; }
+  .about__panel { height: auto; }
+  .about__panelContent { flex-direction: column; padding: 60px; gap: 48px; }
+  .about__left { flex: none; }
+  .about__title { font-size: 40px; }
+
+  .team { padding: 60px 40px 120px; }
+  .team__cards { flex-wrap: wrap; gap: 20px; }
+  .team__card { flex: 0 0 calc(50% - 10px); width: auto; }
+  .team__card--down { margin-top: 0; }
+  .team__cardPhoto { width: 100%; }
+  .team__title { font-size: 40px; }
+
+  .careers__inner { padding: 60px 40px; gap: 60px; }
+  .careers__headerRow { flex-direction: column; gap: 24px; }
+  .careers__title { font-size: 40px; }
+
+  .contact { padding: 120px 40px; }
+  .contact__inner { flex-direction: column; gap: 60px; }
+  .contact__left { width: 100%; }
+  .contact__title { font-size: 40px; }
+
+  .footer__container { padding: 60px 40px 40px; }
+  .footer__cols { flex-wrap: wrap; gap: 30px; }
+  .footer__col1 { flex: 1 1 100%; }
+  .footer__col2 { flex-direction: row; gap: 20px; }
+  .footer__col3 { flex-direction: row; width: 100%; justify-content: space-between; align-items: center; }
+}
+
+/* ---------- Mobile (max 768px) ---------- */
+@media (max-width: 768px) {
+  .nav__inner { gap: 20px; }
+  .nav__link { font-size: 14px; }
+  .nav__divider { width: 60px; height: 16px; }
+
+  .hero { padding: 40px 20px; gap: 40px; }
+  .hero__title { font-size: 48px; }
+  .hero__subtitle { font-size: 18px; }
+  .hero__center { gap: 24px; }
+  .hero__ctaText { font-size: 16px; }
+  .hero__panel { height: 280px; }
+  .hero__panelImg {
+    clip-path: polygon(
+      32px 0%, 100% 0%, 100% calc(100% - 32px),
+      calc(100% - 32px) 100%, 0% 100%, 0% 32px
+    );
+  }
+  .hero__panelLabel { font-size: 11px; }
+  .hero__panelLabel--tl { left: 40px; top: 12px; }
+  .hero__panelLabel--tr { top: 12px; right: 12px; }
+  .hero__panelLabel--bl { bottom: 12px; left: 12px; }
+  .hero__panelLabel--br { right: 40px; bottom: 12px; }
+  .hero__panelPlay { width: 60px; height: 54px; }
+  .hero__panelOrnament { display: none; }
+
+  .hero__decor--left { width: 160px; height: 240px; left: -20px; top: 20px; }
+  .hero__decor--mid { display: none; }
+  .hero__decor--right { width: 200px; height: 130px; right: -60px; top: -10px; }
+  .hero__decor--small { width: 100px; height: 120px; right: -20px; top: 140px; }
+
+  .about { padding: 40px 20px; }
+  .about__panelContent { padding: 32px 24px; gap: 32px; }
+  .about__title { font-size: 32px; }
+  .about__heading { font-size: 16px; }
+  .about__text { font-size: 13px; }
+  .about__right { display: none; }
+
+  .team { padding: 40px 20px 80px; }
+  .team__header { margin-bottom: 3rem; gap: 20px; }
+  .team__title { font-size: 32px; }
+  .team__lead { font-size: 13px; }
+  .team__cards { flex-direction: column; gap: 24px; }
+  .team__card { flex: none; width: 100%; }
+  .team__card--down { margin-top: 0; }
+  .team__cardPhoto { width: 100%; height: 300px; }
+
+  .careers__shapeTop,
+  .careers__shapeBot { height: 40px; }
+  .careers__inner { padding: 40px 20px; gap: 40px; }
+  .careers__title { font-size: 32px; }
+
+  .contact { padding: 80px 20px; }
+  .contact__title { font-size: 32px; }
+
+  .contactForm__row { flex-direction: column; }
+
+  .footer { min-height: auto; }
+  .footer__container { padding: 40px 20px 30px; }
+  .footer__cols { flex-direction: column; gap: 30px; }
+  .footer__col3 { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+
+/* ---------- Small mobile (max 480px) ---------- */
+@media (max-width: 480px) {
+  .nav { padding: 12px; }
+  .nav__link { font-size: 12px; }
+  .nav__divider { width: 40px; height: 12px; }
+  .nav__inner { gap: 12px; }
+
+  .hero__title { font-size: 36px; }
+  .hero__subtitle { font-size: 16px; }
+  .hero__panel { height: 200px; }
+
+  .about__panelContent { padding: 24px 16px; }
+  .about__title { font-size: 26px; }
+
+  .team__title { font-size: 26px; }
+  .team__cardPhoto { height: 240px; }
+
+  .careers__title { font-size: 26px; }
+  .contact__title { font-size: 26px; }
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lunar Forge — Landing</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+
+      <!-- ============ NAVIGATION ============ -->
+      <header class="nav">
+        <div class="nav__inner">
+          <a class="nav__link" href="#home">HOME</a>
+          <a class="nav__link" href="#about">ABOUT</a>
+          <div class="nav__divider" aria-hidden="true"></div>
+          <a class="nav__link" href="#team">TEAM</a>
+          <a class="nav__link" href="#contact">CONTACT</a>
+        </div>
+      </header>
+
+      <!-- ============ HERO ============ -->
+      <section id="home" class="hero">
+        <!-- Decorative background shapes -->
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__decor hero__decor--left"></div>
+          <div class="hero__decor hero__decor--mid"></div>
+          <div class="hero__decor hero__decor--right"></div>
+          <div class="hero__decor hero__decor--small"></div>
+        </div>
+
+        <!-- Centered hero text -->
+        <div class="hero__center">
+          <h1 class="hero__title">Project Glideout</h1>
+          <p class="hero__subtitle">A 2D rhythm-based platformer with a rich narrative and enchanting gothic setting</p>
+
+          <div class="hero__cta">
+            <p class="hero__ctaText">Stay updated with our latest developments! Join our mailing list to receive the latest Lunar Forge news.</p>
+            <!-- Button with geometric cut-corner shape -->
+            <a class="hero__ctaBtn" href="#mailing-list">
+              <span class="hero__ctaBtnLabel">MAILING LIST</span>
+              <svg class="hero__ctaBtnArrow" width="19" height="16" viewBox="0 0 19 16" fill="none"><path d="M10.89 0.77L17.4 7.28C17.8 7.68 17.8 8.32 17.4 8.72L10.89 15.23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.13 8H0.77" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Large geometric image panel (1180x468) -->
+        <div class="hero__panel">
+          <!-- Geometric clip shape: cut top-left and bottom-right corners -->
+          <svg class="hero__panelShape" viewBox="0 0 1180 468" preserveAspectRatio="none">
+            <defs>
+              <clipPath id="heroPanelClip">
+                <path d="M40 0C30 0 20 4 14 10L4 20C1.5 22.5 0 26 0 30V445C0 452 6 458 13 458H1140C1150 458 1160 454 1166 448L1176 438C1178.5 435.5 1180 432 1180 428V23C1180 10.3 1169.7 0 1157 0H40Z"/>
+              </clipPath>
+            </defs>
+          </svg>
+          <div class="hero__panelImg">
+            <!-- Full cover image — save your game screenshot as hero-screenshot.png in assets/ -->
+            <img class="hero__panelCover" src="./assets/hero-screenshot.png" alt="Project Glideout screenshot" />
+            <!-- Corner labels — only in the 4 corners -->
+            <div class="hero__panelGrid">
+              <span class="hero__panelLabel hero__panelLabel--tl">LUNAR</span>
+              <span class="hero__panelLabel hero__panelLabel--tr">FORGE</span>
+              <span class="hero__panelLabel hero__panelLabel--bl">GAME</span>
+              <span class="hero__panelLabel hero__panelLabel--br">2024</span>
+            </div>
+            <!-- Decorative ornament -->
+            <div class="hero__panelOrnament" aria-hidden="true"></div>
+            <!-- Play button centered -->
+            <div class="hero__panelPlay" aria-hidden="true">
+              <img src="./assets/hero-footer-rule.svg" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom decorative lines -->
+        <div class="hero__bottomLines" aria-hidden="true">
+          <div class="hero__bottomLine"></div>
+          <div class="hero__bottomDots">
+            <span class="hero__bottomDot hero__bottomDot--pink"></span>
+            <span class="hero__bottomDot hero__bottomDot--green"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="about">
+        <!-- Geometric panel shape (cut top-left, cut bottom-right) -->
+        <div class="about__panel">
+          <div class="about__panelBg">
+            <svg class="about__panelSvg" viewBox="0 0 1180 799" preserveAspectRatio="none">
+              <path d="M68.2 0C62.2 0 56.5 2.4 52.2 6.6C35.3 23.6 23.5 35.3 6.6 52.3C2.4 56.5 0 62.2 0 68.2V776.2C0 788.6 10.1 798.7 22.6 798.7H1111.8C1117.8 798.7 1123.5 796.3 1127.8 792.1C1144.7 775.2 1156.5 763.4 1173.4 746.4C1177.6 742.2 1180 736.5 1180 730.5V22.6C1180 10.1 1169.9 0 1157.4 0H68.2Z" fill="#1400FF"/>
+            </svg>
+          </div>
+
+          <div class="about__panelContent">
+            <div class="about__left">
+              <div class="about__markRow">
+                <span class="mark mark--pink mark--w64"></span>
+                <span class="mark mark--green mark--w22"></span>
+              </div>
+              <h2 class="about__title">The Pursuit of Beautiful Games</h2>
+
+              <div class="about__block">
+                <h3 class="about__heading">Who We Are</h3>
+                <p class="about__text">Born from the creative minds at Mooncolony, Lunar Forge Entertainment has emerged as a groundbreaking indie game studio with the mission to make the most beautiful hand-crafted games in the world. Moonclony is a premium concept art and illustration studio, home to a dedicated team of diverse visionaries with eons of game industry experience. United by a passion for visual storytelling, this ambitious team of artists are driven to produce captivating indie games.</p>
+              </div>
+
+              <div class="about__block">
+                <h3 class="about__heading">Our Story</h3>
+                <p class="about__text">Lunar Forge Entertainment is at the dawn of its journey. Right now, we're all hands on deck, developing our very first game: Project Glideout, a 2D platform game all about rhythm, wrapped up in enchanting gothic visuals with a story that'll keep you hooked.<br><br>We're bursting with even more ideas and creativity, so join us on this adventure as we explore countless destinations. You won't be disappointed.</p>
+              </div>
+            </div>
+
+            <!-- Right column: images inside panel -->
+            <div class="about__right">
+              <div class="about__img about__img--1"></div>
+              <div class="about__img about__img--2"></div>
+              <div class="about__img about__img--3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TEAM ============ -->
+      <section id="team" class="team">
+        <div class="team__header">
+          <div class="team__markRow">
+            <span class="mark mark--pink mark--w64"></span>
+            <span class="mark mark--green mark--w22"></span>
+          </div>
+          <h2 class="team__title">Small Team, Big Ambitions</h2>
+          <p class="team__lead">Meet the team meticulously crafting enchanting new worlds and captivating experiences, fuelled by a special blend of caffeine and creativity. Don't let these beautiful faces fool you. They're a collection of colossally talented individuals, ready to guide you to another realm.</p>
+        </div>
+
+        <div class="team__cards">
+          <!-- Card 1 (shifted down) -->
+          <article class="team__card team__card--down">
+            <div class="team__cardPhoto">
+              <div class="team__cardPhotoInner team__cardPhotoInner--emrah"></div>
+            </div>
+            <div class="team__cardInfo">
+              <div class="team__cardName">EMRAH ELMASLI</div>
+              <div class="team__cardRole">FOUNDER &amp;<br>CREATIVE DIRECTOR</div>
+            </div>
+            <div class="team__cardDecor" aria-hidden="true">
+              <span class="mark mark--pink mark--w26"></span>
+              <span class="mark mark--green mark--w45"></span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="team__card">
+            <div class="team__cardPhoto">
+              <div class="team__cardPhotoInner team__cardPhotoInner--daniele"></div>
+            </div>
+            <div class="team__cardInfo">
+              <div class="team__cardName">DANIELE SANTANDREA</div>
+              <div class="team__cardRole">LEAD ARTIST &amp; ANIMATOR</div>
+            </div>
+          </article>
+
+          <!-- Card 3 (shifted down) -->
+          <article class="team__card team__card--down">
+            <div class="team__cardPhoto">
+              <div class="team__cardPhotoInner team__cardPhotoInner--david"></div>
+            </div>
+            <div class="team__cardInfo">
+              <div class="team__cardName">DAVID TRUMBLE</div>
+              <div class="team__cardRole">FINANCE DIRECTOR</div>
+            </div>
+            <div class="team__cardDecor" aria-hidden="true">
+              <span class="mark mark--pink mark--w15"></span>
+              <span class="mark mark--green mark--w24"></span>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="team__card">
+            <div class="team__cardPhoto">
+              <div class="team__cardPhotoInner team__cardPhotoInner--katie"></div>
+            </div>
+            <div class="team__cardInfo">
+              <div class="team__cardName">KATIE MILLAR</div>
+              <div class="team__cardRole">PROJECT COORDINATOR</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ CAREERS ============ -->
+      <section class="careers">
+        <!-- Geometric top shape (black with cut bottom-left & bottom-right) -->
+        <div class="careers__shapeTop" aria-hidden="true"></div>
+
+        <div class="careers__inner">
+          <div class="careers__top">
+            <div class="careers__markRow">
+              <span class="mark mark--pink mark--w64"></span>
+              <span class="mark mark--green mark--w22"></span>
+            </div>
+
+            <div class="careers__headerRow">
+              <h2 class="careers__title">Your Next Adventure Starts Today</h2>
+              <p class="careers__lead">Join us on our journey to crafting stunning games. This is a rare and unique opportunity to be part of a studio driven by passion and help to refresh the games industry. We're on the hunt for ambitious people hungry for a challenge</p>
+            </div>
+          </div>
+
+          <div class="careers__roles">
+            <div class="careers__roleRow">
+              <div class="careers__roleBtn">
+                <span class="careers__roleName">Game Developer</span>
+                <svg class="careers__roleArrow" width="19" height="16" viewBox="0 0 19 16" fill="none"><path d="M10.89 0.77L17.4 7.28C17.8 7.68 17.8 8.32 17.4 8.72L10.89 15.23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.13 8H0.77" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="careers__roleRow">
+              <div class="careers__roleBtn">
+                <span class="careers__roleName">Game Designer</span>
+                <svg class="careers__roleArrow" width="19" height="16" viewBox="0 0 19 16" fill="none"><path d="M10.89 0.77L17.4 7.28C17.8 7.68 17.8 8.32 17.4 8.72L10.89 15.23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.13 8H0.77" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <p class="careers__note">Can't see a position of interest? Keep checking here for future openings, or submit your information here.</p>
+        </div>
+
+        <!-- Geometric bottom shape (black with cut top-left & top-right) -->
+        <div class="careers__shapeBot" aria-hidden="true"></div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="contact">
+        <div class="contact__inner">
+          <!-- Left: text -->
+          <div class="contact__left">
+            <div class="contact__markRow">
+              <span class="mark mark--pink mark--w64"></span>
+              <span class="mark mark--green mark--w22"></span>
+            </div>
+            <h2 class="contact__title">Get In Touch</h2>
+
+            <div class="contact__intro">
+              <h3 class="contact__subtitle">Got something to say?</h3>
+              <p class="contact__text">Whether you're a publisher, an investor, or simply curious about our projects, don't hesitate to get in touch. We're looking to connect with like-minded individuals who share our vision and are interested in collaborating on our projects. Reach out to our team, we'd love to hear from you.</p>
+            </div>
+          </div>
+
+          <!-- Right: form -->
+          <div class="contact__right">
+            <form class="contactForm" id="mailing-list">
+              <div class="contactForm__group">
+                <label class="contactForm__label">Personal Details</label>
+                <div class="contactForm__row">
+                  <input class="contactForm__input" type="text" placeholder="First Name" />
+                  <input class="contactForm__input" type="text" placeholder="Last Name" />
+                </div>
+                <div class="contactForm__row">
+                  <input class="contactForm__input" type="email" placeholder="Email" />
+                  <input class="contactForm__input" type="text" placeholder="Company" />
+                </div>
+              </div>
+
+              <div class="contactForm__group">
+                <label class="contactForm__label">Your message</label>
+                <textarea class="contactForm__textarea" placeholder="How can we help?"></textarea>
+              </div>
+
+              <!-- Geometric submit button -->
+              <button class="contactForm__submit" type="submit">
+                <span>Submit</span>
+                <svg width="19" height="16" viewBox="0 0 19 16" fill="none"><path d="M10.89 0.77L17.4 7.28C17.8 7.68 17.8 8.32 17.4 8.72L10.89 15.23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.13 8H0.77" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <footer class="footer">
+        <div class="footer__container">
+          <!-- 3 columns -->
+          <div class="footer__cols">
+            <!-- Col 1: Info -->
+            <div class="footer__col1">
+              <div class="footer__logo" aria-hidden="true">
+                <svg width="25" height="50" viewBox="0 0 25 50" fill="none"><rect width="25" height="50" rx="12.5" fill="white"/></svg>
+                <svg width="25" height="50" viewBox="0 0 25 50" fill="none"><rect width="25" height="50" rx="12.5" fill="white"/></svg>
+              </div>
+
+              <div class="footer__copyright">
+                <span>© 2024 Lunar Forge Entertainment Limited,</span>
+                <span>All rights reserved.</span>
+              </div>
+
+              <div class="footer__markRow">
+                <span class="mark mark--pink mark--w64"></span>
+                <span class="mark mark--green mark--w22"></span>
+              </div>
+
+              <address class="footer__address">
+                Lunar Forge Entertainment<br>
+                Unit 3, 6 The New Mill House,<br>
+                Chesterton Mill, French's Road<br>
+                CB4 3NP<br>
+                Cambridge, UK
+              </address>
+            </div>
+
+            <!-- Col 2: Legal -->
+            <div class="footer__col2">
+              <a href="#" class="footer__legalLink">Privacy Policy</a>
+              <a href="#" class="footer__legalLink">Terms &amp; Conditions</a>
+            </div>
+
+            <!-- Col 3: Social (top) + Button (bottom) -->
+            <div class="footer__col3">
+              <div class="footer__socials">
+                <a href="#" class="footer__socialIcon" aria-label="Twitter/X">
+                  <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="15" fill="white"/><path d="M8 8L13.5 15.5L8 22H9.5L14.2 16.5L18 22H23L17.2 14L22.3 8H20.8L16.5 13L13 8H8Z" fill="#1400ff"/></svg>
+                </a>
+                <a href="#" class="footer__socialIcon" aria-label="Instagram">
+                  <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="15" fill="white"/><rect x="8" y="8" width="14" height="14" rx="4" stroke="#1400ff" stroke-width="1.5" fill="none"/><circle cx="15" cy="15" r="3.5" stroke="#1400ff" stroke-width="1.5" fill="none"/><circle cx="19.5" cy="10.5" r="1" fill="#1400ff"/></svg>
+                </a>
+                <a href="#" class="footer__socialIcon" aria-label="YouTube">
+                  <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="15" fill="white"/><path d="M22 11.5C21.8 10.6 21.1 9.9 20.2 9.7C18.6 9.3 15 9.3 15 9.3S11.4 9.3 9.8 9.7C8.9 9.9 8.2 10.6 8 11.5C7.6 13.1 7.6 15 7.6 15S7.6 16.9 8 18.5C8.2 19.4 8.9 20.1 9.8 20.3C11.4 20.7 15 20.7 15 20.7S18.6 20.7 20.2 20.3C21.1 20.1 21.8 19.4 22 18.5C22.4 16.9 22.4 15 22.4 15S22.4 13.1 22 11.5Z" fill="#1400ff"/><path d="M13 18L18 15L13 12V18Z" fill="white"/></svg>
+                </a>
+                <a href="#" class="footer__socialIcon" aria-label="LinkedIn">
+                  <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="15" fill="white"/><path d="M10 12.5H12.5V21H10V12.5ZM11.25 9C12 9 12.5 9.5 12.5 10.25C12.5 11 12 11.5 11.25 11.5C10.5 11.5 10 11 10 10.25C10 9.5 10.5 9 11.25 9ZM14 12.5H16.4V13.6C16.7 13 17.6 12.3 19 12.3C21.3 12.3 21.8 13.8 21.8 15.8V21H19.3V16.3C19.3 15.2 19.3 13.8 17.8 13.8C16.3 13.8 16.1 15 16.1 16.2V21H14V12.5Z" fill="#1400ff"/></svg>
+                </a>
+              </div>
+
+              <a class="footer__mailingBtn" href="#mailing-list">
+                <span>MAILING LIST</span>
+                <svg width="19" height="16" viewBox="0 0 19 16" fill="none"><path d="M10.89 0.77L17.4 7.28C17.8 7.68 17.8 8.32 17.4 8.72L10.89 15.23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.13 8H0.77" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big white wordmark SVG at bottom -->
+        <div class="footer__wordmark" aria-hidden="true">
+          <img src="./assets/nav-divider.svg" alt="" class="footer__wordmarkSvg" />
+        </div>
+      </footer>
+
+    </div>
+  </body>
+</html>
